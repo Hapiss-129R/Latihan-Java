@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form name="commentform" action="">
+        <Label for="comment">
+     Comment <input type="text" name="comment" id="comment" /><br />
+  <Label for="from"></Label>
+     From : <input type="text" name="from" id="from" /><br />
+    <input type="submit" value="submit" />
+        </Label>
+    </form>
+    <div id="comment-list"></div>
+    <script>
+    document.querySelector("form[name=commentForm]").onsubmit = function ( 
+event ) {
+    const commenList = document.getElemenById("comment-list");
+    const comment = document.getElemenById("cooment").value;
+    const from = document.getElemenById("from").value;
+
+    const commentItem = document.createElement("p");
+    commentItem.textContent = `$(comment) - $(from)`;
+    commentList.appenChild(commentItem);
+
+    document.forms("commentforms").reset();
+
+    event.prevenDefault();
+    };
+
+    </script>
+</body>
+</html>

@@ -14,7 +14,6 @@
     <input id="button" type = "button" value="ENTER"/>
      
     </div>
-
   <div id="content">
     <ul id ="list"></ul>
   </div>
@@ -28,13 +27,35 @@
         if(teksv !=="") {
             const li =document.createElement("li");
             li.textContent = teksv;
-            list.appendChild(li);
+            // setelah li.textContent = teksv;
+            
+// buat tombol Edit
+const editBtn = document.createElement("button");
+editBtn.textContent = "Edit";
+editBtn.addEventListener("click", function () {
+    const newText = prompt("Edit teks:", li.firstChild.textContent);
+    if (newText !== null && newText.trim() !== "") {
+        li.firstChild.textContent = newText;
+    }
+});
+li.appendChild(editBtn);
+
+// buat tombol Delete
+const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Delete";
+   deleteBtn.addEventListener("click", function () {
+     li.remove();
+});
+li.appendChild(deleteBtn);
+               list.appendChild(li);
             teks.value = "";
  
         } else {
             alert("tidak boleh kosong");
         }
     })
+
+    
   </script>
 </body>
 </html>
